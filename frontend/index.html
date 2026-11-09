@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HomeKey | House Rental System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">H</span><div><strong>HomeKey</strong><small>HOUSE RENTAL MANAGEMENT</small></div></div>
+    <span class="top-label">Property dashboard</span>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <div><p class="eyebrow">FIND YOUR NEXT HOME</p><h1>House Rental System</h1><p class="sub">Manage rental listings, availability and monthly rent in one place.</p></div>
+      <div class="intro-icon">⌂</div>
+    </section>
+
+    <section class="stats">
+      <article class="stat"><span>Total properties</span><strong id="totalCount">0</strong></article>
+      <article class="stat"><span>Available</span><strong id="availableCount">0</strong></article>
+      <article class="stat"><span>Rented</span><strong id="rentedCount">0</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">PROPERTY MANAGEMENT</p><h2 id="formHeading">Add a property</h2></div><span class="pill">Admin workspace</span></div>
+      <form id="houseForm">
+        <input type="hidden" id="houseId">
+        <div class="form-grid">
+          <label>Property title<input id="title" required placeholder="e.g. Modern 2-bedroom apartment"></label>
+          <label>Location<input id="location" required placeholder="e.g. Kigali, Kicukiro"></label>
+          <label>Monthly rent (RWF)<input id="rent" type="number" min="0" required placeholder="350000"></label>
+          <label>Bedrooms<input id="bedrooms" type="number" min="0" required placeholder="2"></label>
+          <label>Status<select id="status"><option>Available</option><option>Rented</option></select></label>
+          <label class="wide">Description<input id="description" placeholder="Brief description of the property"></label>
+        </div>
+        <div class="form-actions"><button class="primary" type="submit" id="submitBtn">Save property</button><button class="secondary hidden" type="button" id="cancelBtn">Cancel edit</button><span id="message" role="status"></span></div>
+      </form>
+    </section>
+
+    <section class="listing-section">
+      <div class="listing-heading"><div><p class="eyebrow">RENTAL INVENTORY</p><h2>Property listings</h2></div><input id="search" class="search" placeholder="Search by title or location..."></div>
+      <div id="houseList" class="house-grid"><p class="muted">Loading properties...</p></div>
+    </section>
+    <footer>HomeKey · Development Operations Docker Assignment</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

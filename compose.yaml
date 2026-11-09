@@ -1,0 +1,27 @@
+services:
+  backend:
+    build: ./backend
+    container_name: house-rental-backend
+    volumes:
+      - house_data:/data
+    networks:
+      - house-network
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: house-rental-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - house-network
+    restart: unless-stopped
+
+volumes:
+  house_data:
+
+networks:
+  house-network:
+    driver: bridge
